@@ -31,6 +31,15 @@ textarea{min-height:90px}
 #gate.show{display:grid}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;background:#111a2e;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;max-width:90%}
 code{background:rgba(0,0,0,.4);padding:2px 6px;border-radius:6px;word-break:break-all;font-size:12px}
+
+  /* บล็อกเคอร์เซอร์กระพริบและการคลุมดำเลือกข้อความทั้งหมด (ยกเว้นช่องกรอก UID) */
+body *:not(#user-uid):not(input):not(textarea) {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+    user-select: none;         /* Standard */
+    -webkit-touch-callout: none; /* ป้องกันการกดค้างบนมือถือ */
+}
 </style></head><body>
 <div id="bgImg"></div>
 <main id="app" class="wrap hidden">
