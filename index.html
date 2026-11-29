@@ -31,6 +31,14 @@ textarea{min-height:90px}
 #gate.show{display:grid}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;background:#111a2e;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:14px;max-width:90%}
 code{background:rgba(0,0,0,.4);padding:2px 6px;border-radius:6px;word-break:break-all;font-size:12px}
+  /* บล็อกเคอร์เซอร์กระพริบและการคลุมดำเลือกข้อความทั้งหมด (ยกเว้นช่องกรอก UID) */
+body *:not(#user-uid):not(input):not(textarea) {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* IE/Edge */
+    user-select: none;         /* Standard */
+    -webkit-touch-callout: none; /* ป้องกันการกดค้างบนมือถือ */
+}
 </style></head><body>
 <div id="bgImg"></div>
 <main id="app" class="wrap hidden">
@@ -55,7 +63,7 @@ const MAIN_SITE_URL='https://suphasan887-beep.github.io/index.html/';
 const SUPABASE_URL='https://ztkqtvdllpzjsvlqxzni.supabase.co';
 const ANON_KEY='sb_publishable_BkDeJmZYwMys8OP4eMkpVQ_F6hrJ35t';
 const TOKEN_KEY='main_access_token';
-const TOPUP_URL='';   // 🧧 ลิงก์ Render เติมซอง เช่น https://ชื่อ.onrender.com/topup-truemoney (เว้นว่าง = ใช้ฟังก์ชัน Supabase)
+const TOPUP_URL='https://server-rander.onrender.com/';   // 🧧 ลิงก์ Render เติมซอง เช่น https://ชื่อ.onrender.com/topup-truemoney (เว้นว่าง = ใช้ฟังก์ชัน Supabase)
 // =============================================
 const FN=SUPABASE_URL+'/functions/v1';
 const PL=['hour','day','week','month'],PN={hour:'1 ชั่วโมง',day:'1 วัน',week:'1 สัปดาห์',month:'1 เดือน'};
